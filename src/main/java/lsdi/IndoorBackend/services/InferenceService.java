@@ -110,11 +110,11 @@ public class InferenceService {
             throw new EntityNotFoundException("User not found");
         }
 
-        // get last predict
+        // get last inference
         UserIndoorEnvironmentEntity userIndoorEnvironment = userIndoorEnvironmentRepository
                 .findFirstByUser_IdOrderByCreatedAtDesc(userId)
                 .orElseThrow(() ->
-                        new EntityNotFoundException("User never send predict")
+                        new EntityNotFoundException("User never send inference")
                 );
 
         // get parents environments

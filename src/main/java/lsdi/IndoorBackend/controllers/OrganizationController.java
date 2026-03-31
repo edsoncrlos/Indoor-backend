@@ -8,9 +8,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequestMapping(ApiPaths.ORGANIZATION)
 public class OrganizationController {
 
     private final OrganizationService organizationService;
@@ -21,7 +23,7 @@ public class OrganizationController {
         this.organizationService = organizationService;
     }
 
-    @PostMapping(ApiPaths.ORGANIZATION)
+    @PostMapping
     public ResponseEntity<Long> addOrganization(@Valid @RequestBody CreateOrganizationDTO createOrganizationDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(organizationService.save(createOrganizationDto));
     }
